@@ -1,0 +1,12 @@
+project: savantenvs/Adafruit_GPS
+target: fuzz_build
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_build
+    libfuzzer: true
+    timeout: 5
+    dictionary: /mayhem/mayhem/fuzz_build/fuzz_build.dict
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_build/testsuite
